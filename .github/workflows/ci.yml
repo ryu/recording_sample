@@ -122,3 +122,29 @@ jobs:
           name: screenshots
           path: ${{ github.workspace }}/tmp/screenshots
           if-no-files-found: ignore
+
+  deploy-smoke:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Validate the Kamal configuration
+        run: bin/kamal config > /dev/null
+
+      - name: Boot the production image on a fresh volume
+        run: bin/container-smoke
+
+      - name: Keep the container log
+        uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: container-smoke-log
+          path: ${{ github.workspace }}/tmp/container-smoke.log
+          if-no-files-found: ignore
