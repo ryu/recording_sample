@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 image="recording_sample-smoke:local"
 volume="recording_sample-smoke-$$"
 storage="/rails/storage"
-health="/"
+health="/up"
 container=""
 
 cleanup() {
